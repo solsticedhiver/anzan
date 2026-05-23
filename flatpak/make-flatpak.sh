@@ -12,7 +12,7 @@ sed -i "/commit:/s|: .*$|: $long_sha|" org.sorobanexam.anzan.yml
 
 # build flatpak
 echo ':: running flatpak-builder'
-flatpak-builder --force-clean build-dir org.sorobanexam.anzan.yml
+flatpak-builder --force-clean --repo=repo.d build.d org.sorobanexam.anzan.yml
 
 rm -f anzan-*.flatpak
 # check for llvm20 extension
@@ -21,11 +21,9 @@ if ! flatpak list |grep -q org.freedesktop.Sdk.Extension.llvm20 ;then
 fi
 # build flatpak single-file bundle
 echo ":: making flatpak single-file bundle: anzan-${sha}-x86_64.flatpak"
-flatpak build-init build-dir org.sorobanexam.anzan org.freedesktop.Sdk org.freedesktop.Platform
-flatpak build-export repo.d build-dir
 flatpak build-bundle repo.d anzan-${sha}-x86_64.flatpak org.sorobanexam.anzan
 
 # restore manifest
 git restore org.sorobanexam.anzan.yml
 rm -rf repo.d
-rm -rf build-dir
+rm -rf build.d

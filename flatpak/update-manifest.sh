@@ -19,8 +19,7 @@ sed -i "/tag:/s|: .*$|: ${flutter_version}|" flatpak-flutter.yml
 echo ":: flatpak-flutter #2: generate final org.sorobanexam.yml"
 # add missing finish-args
 sed -i "/dri/a\  - --socket=pulseaudio\\
-  - --share=network\\
-  - --talk-name=org.freedesktop.ScreenSaver" flatpak-flutter.yml
+  - --share=network" flatpak-flutter.yml
 # add missing  install commands
 sed -i "/\/app\/bin\/data/a\      - install -Dm0644 flatpak/org.sorobanexam.anzan.png /app/share/icons/hicolor/256x256/apps/org.sorobanexam.anzan.png\\
       - install -Dm0644 flatpak/org.sorobanexam.anzan.desktop /app/share/applications/org.sorobanexam.anzan.desktop\\

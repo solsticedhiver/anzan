@@ -14,7 +14,6 @@ finish-args:
   - --device=dri
   - --socket=pulseaudio
   - --share=network
-  - --talk-name=org.freedesktop.ScreenSaver
 modules:
   - name: anzan
     buildsystem: simple
@@ -46,7 +45,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/solsticedhiver/anzan.git
-        commit: 7d17a5ce90b2e35f2bf6bd3195ab4afaa1944832
+        commit: 0779763df765b7ac139726bf4335248927e5767a
       - generated/sources/pubspec.json
     modules:
-      - generated/modules/flutter-sdk-3.41.6.json
+      - generated/modules/flutter-sdk-3.44.0.json
