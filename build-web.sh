@@ -5,6 +5,6 @@ sed -i "/.*commit/s/HEAD/$commit/" lib/config.dart
 flutter clean
 flutter build web --wasm --base-href "/anzan.app/" --no-source-maps
 # also add a version to js to force reload, just in case
-sed -i "/flutter_bootstrap.js/s/js/js?$commit/" build/web/index.html
+sed -i "/flutter_bootstrap.js/s/js/js?c=$commit/" build/web/index.html
 rsync -av --delete ./build/web/ ~/prog/python/soroban/soroban-exam/soroxam/static_root/anzan.app/
 git restore lib/config.dart
