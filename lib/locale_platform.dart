@@ -10,7 +10,11 @@ String getDistinctId() {
   return uuid.v7();
 }
 
-String getHostname() {
+String windowLocationHostname() {
+  return 'unknown';
+}
+
+String windowLocationOrigin() {
   return 'unknown';
 }
 

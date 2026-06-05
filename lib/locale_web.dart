@@ -22,6 +22,7 @@ extension type LocalStorageJS._(JSObject _) implements JSObject {
 @JS('window.location')
 extension type LocationJS(JSObject _) implements JSObject {
   external static String hostname;
+  external static String origin;
 }
 
 String detectedSystemLocale = Intl.canonicalizedLocale(NavigatorJS.language);
@@ -38,8 +39,12 @@ String getDistinctId() {
   return distinctId;
 }
 
-String getHostname() {
+String windowLocationHostname() {
   return LocationJS.hostname;
+}
+
+String windowLocationOrigin() {
+  return LocationJS.origin;
 }
 
 // for the web, we need this quirk to get cookies
