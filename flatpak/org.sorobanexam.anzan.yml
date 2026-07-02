@@ -50,7 +50,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/solsticedhiver/anzan.git
-        commit: 7bd334db3ca6d6e4e98b9649c9938f39696846ae
+        commit: 350d4a92ff8cc135ec90160f0f17bf9b1e1831ce
       - generated/sources/pubspec.json
     modules:
       - generated/modules/flutter-sdk-3.44.4.json

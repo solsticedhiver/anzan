@@ -24,7 +24,7 @@ sed -i "/dri/a\  - --socket=pulseaudio\\
 sed -i "/\/app\/bin/a\      - install -Dm0644 flatpak/org.sorobanexam.anzan.png /app/share/icons/hicolor/256x256/apps/org.sorobanexam.anzan.png\\
       - install -Dm0644 flatpak/org.sorobanexam.anzan.desktop /app/share/applications/org.sorobanexam.anzan.desktop\\
       - install -Dm0644 flatpak/org.sorobanexam.anzan.metainfo.xml /app/share/metainfo/org.sorobanexam.anzan.metainfo.xml" flatpak-flutter.yml
-rm org.sorobanexam.anzan.yml
+rm -f org.sorobanexam.anzan.yml
 uv run flatpak-flutter.py flatpak-flutter.yml
 sed -i 's|file:///home/solstice/prog/dvcs/anzan/.git|https://github.com/solsticedhiver/anzan.git|' org.sorobanexam.anzan.yml
 # add snippet about latest commit
