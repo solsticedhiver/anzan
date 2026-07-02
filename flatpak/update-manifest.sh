@@ -21,7 +21,7 @@ echo ":: flatpak-flutter #2: generate final org.sorobanexam.yml"
 sed -i "/dri/a\  - --socket=pulseaudio\\
   - --share=network" flatpak-flutter.yml
 # add missing  install commands
-sed -i "/\/app\/bin\/data/a\      - install -Dm0644 flatpak/org.sorobanexam.anzan.png /app/share/icons/hicolor/256x256/apps/org.sorobanexam.anzan.png\\
+sed -i "/\/app\/bin/a\      - install -Dm0644 flatpak/org.sorobanexam.anzan.png /app/share/icons/hicolor/256x256/apps/org.sorobanexam.anzan.png\\
       - install -Dm0644 flatpak/org.sorobanexam.anzan.desktop /app/share/applications/org.sorobanexam.anzan.desktop\\
       - install -Dm0644 flatpak/org.sorobanexam.anzan.metainfo.xml /app/share/metainfo/org.sorobanexam.anzan.metainfo.xml" flatpak-flutter.yml
 rm org.sorobanexam.anzan.yml
