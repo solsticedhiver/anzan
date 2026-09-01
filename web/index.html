@@ -112,7 +112,8 @@
 		const is_host_excluded = excluded_hosts.some(h => window.location.host.startsWith(h));
 		if (!is_host_excluded) {
       posthog.init('phc_ckgtNDKD1zmDpeRvbmDNjIVfgIF1pyhDg2ATUVEsSaT', {
-        api_host: 'https://eu.i.posthog.com',
+        api_host: 'https://qi.sorobanexam.org',
+        ui_host: 'https://eu.posthog.com',
         person_profiles: 'always',
       });
     } else {
