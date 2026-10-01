@@ -174,7 +174,7 @@ class _MyHomePageState extends State<MyHomePage> {
   late TextStyle style;
   late AudioPlayer? player;
   TextEditingController textEditingController = TextEditingController();
-  late FocusNode myFocusNode;
+  late FocusNode answerFocusNode, playFocusNode;
   Timer? t1, t2, t3, t4, t5;
   bool isPlayButtonDisabled = false;
   RichText answerText = RichText(text: const TextSpan(text: ''));
@@ -190,7 +190,8 @@ class _MyHomePageState extends State<MyHomePage> {
   void initState() {
     super.initState();
 
-    myFocusNode = FocusNode();
+    answerFocusNode = FocusNode();
+    playFocusNode = FocusNode();
     try {
       player = AudioPlayer();
       _hasPlayerBeenInitialized = true;
@@ -320,7 +321,8 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   void dispose() async {
     textEditingController.dispose();
-    myFocusNode.dispose();
+    answerFocusNode.dispose();
+    playFocusNode.dispose();
     if (player != null) {
       await player!.dispose();
       player = null;
@@ -466,7 +468,7 @@ class _MyHomePageState extends State<MyHomePage> {
         numberModel.setVisible(true);
         if (!showAnswer && !AppConfig.useContinuousMode) {
           textEditingController.clear();
-          myFocusNode.requestFocus();
+          answerFocusNode.requestFocus();
         }
         setState(() {
           answerText = currentOperation(numbers.sublist(0, _indx), true);
@@ -624,6 +626,7 @@ class _MyHomePageState extends State<MyHomePage> {
   void _startPlay(BuildContext context) async {
     _indx = 0;
     textEditingController.clear();
+    //playFocusNode.unfocus();
     _generateNumbers(
       AppConfig.numRowInt,
       AppConfig.numDigit,
@@ -640,7 +643,7 @@ class _MyHomePageState extends State<MyHomePage> {
       isReplayable = false;
     });
     if (context.mounted) {
-      myFocusNode.unfocus();
+      answerFocusNode.unfocus();
       Provider.of<NumberModel>(context, listen: false).setNumber('');
     }
 
@@ -675,6 +678,7 @@ class _MyHomePageState extends State<MyHomePage> {
           success: false,
         );
       }
+      playFocusNode.requestFocus();
     } catch (e) {
       msg = 'The answer is not a number';
       icon = const Icon(Icons.error, color: Colors.red);
@@ -1075,7 +1079,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 SizedBox(
                   width: 150,
                   child: TextField(
-                    focusNode: myFocusNode,
+                    focusNode: answerFocusNode,
                     cursorColor: Colors.black,
                     style: Theme.of(
                       context,
@@ -1137,6 +1141,7 @@ class _MyHomePageState extends State<MyHomePage> {
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerFloat,
           floatingActionButton: FloatingActionButton(
+            focusNode: playFocusNode,
             backgroundColor: green,
             foregroundColor: Colors.white,
             onPressed: isPlayButtonDisabled
