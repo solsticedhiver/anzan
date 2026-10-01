@@ -148,7 +148,13 @@ class MyApp extends StatelessWidget {
             ),
           ),
           themeMode: tMM.themeMode,
-          home: const MyHomePage(title: 'Anzan'),
+          home: Shortcuts(
+            shortcuts: <ShortcutActivator, Intent>{
+              SingleActivator(LogicalKeyboardKey.keyR, alt: true):
+                  const RetryIntent(),
+            },
+            child: const MyHomePage(title: 'Anzan'),
+          ),
         );
       },
     );
@@ -532,6 +538,17 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
+  void _launchReplay() {
+    setState(() {
+      isPlaying = true;
+    });
+    Provider.of<NumberModel>(context, listen: false).setVisible(false);
+    t3?.cancel();
+    t4?.cancel();
+    t5?.cancel();
+    _replay();
+  }
+
   Future<void> _getSounds(BuildContext context) async {
     var futures = <Future>[];
     var keys = <String>[];
@@ -812,345 +829,357 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
     ];
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        double aboutImageSize = 128;
-        if (constraints.maxWidth < 300) {
-          aboutImageSize = 0;
-        } else if (constraints.maxWidth < 400) {
-          aboutImageSize = 48;
-        } else if (constraints.maxWidth < 450) {
-          aboutImageSize = 64;
-        } else if (constraints.maxWidth < 500) {
-          aboutImageSize = 96;
-        }
+    return Actions(
+      actions: <Type, Action<Intent>>{RetryIntent: RetryAction(_launchReplay)},
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          double aboutImageSize = 128;
+          if (constraints.maxWidth < 300) {
+            aboutImageSize = 0;
+          } else if (constraints.maxWidth < 400) {
+            aboutImageSize = 48;
+          } else if (constraints.maxWidth < 450) {
+            aboutImageSize = 64;
+          } else if (constraints.maxWidth < 500) {
+            aboutImageSize = 96;
+          }
 
-        return Scaffold(
-          appBar: AppBar(
-            backgroundColor: lightBrown,
-            foregroundColor: Colors.black,
-            title: Text(widget.title),
-            actions: [
-              IconButton(
-                onPressed: () {
-                  debugPrint('answerText=${answerText.text.toPlainText()}');
-                  if (answerText.text.toPlainText().isEmpty) {
-                    answerText = RichText(
-                      text: TextSpan(
-                        text: 'Operation will be visible here',
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onSurface,
-                          fontStyle: FontStyle.italic,
+          return Scaffold(
+            appBar: AppBar(
+              backgroundColor: lightBrown,
+              foregroundColor: Colors.black,
+              title: Text(widget.title),
+              actions: [
+                IconButton(
+                  onPressed: () {
+                    debugPrint('answerText=${answerText.text.toPlainText()}');
+                    if (answerText.text.toPlainText().isEmpty) {
+                      answerText = RichText(
+                        text: TextSpan(
+                          text: 'Operation will be visible here',
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            fontStyle: FontStyle.italic,
+                          ),
                         ),
+                      );
+                    }
+                    setState(() {
+                      showAnswer = !showAnswer;
+                    });
+                  },
+                  icon: Icon(
+                    showAnswer ? Icons.visibility : Icons.visibility_off,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const HistoryRoute(),
                       ),
                     );
-                  }
-                  setState(() {
-                    showAnswer = !showAnswer;
-                  });
-                },
-                icon: Icon(
-                  showAnswer ? Icons.visibility : Icons.visibility_off,
+                  },
+                  icon: const Icon(Icons.history),
                 ),
-              ),
-              IconButton(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) => const HistoryRoute(),
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.history),
-              ),
-              IconButton(
-                onPressed: () async {
-                  await Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) => const SettingsRoute(),
-                    ),
-                  );
-                  await saveSettings(prefs);
-                },
-                icon: const Icon(Icons.settings),
-              ),
-            ],
-          ),
-          drawer: Drawer(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                DrawerHeader(
-                  decoration: const BoxDecoration(color: lightBrown),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Image.asset(
-                              'assets/soroban-rounded-256x256.webp',
-                              fit: BoxFit.contain,
-                              height: 96,
-                              width: 96,
-                            ),
-                          ),
-                          const SizedBox(width: 15),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Flash Anzan',
-                                style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: Theme.of(
-                                    context,
-                                  ).textTheme.headlineMedium!.fontSize,
-                                ),
-                              ),
-                              Text(
-                                AppConfig.appVersion,
-                                style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: Theme.of(
-                                    context,
-                                  ).textTheme.labelLarge!.fontSize,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
+                IconButton(
+                  onPressed: () async {
+                    await Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const SettingsRoute(),
                       ),
-                      const SizedBox(height: 15),
-                      Expanded(
-                        flex: 1,
-                        child: InkWell(
-                          onTap: () async {
-                            await launchUrl(
-                              Uri.parse('https://www.sorobanexam.org'),
-                            );
-                          },
-                          child: const Text(
-                            'sorobanexam.org',
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: ListView(
-                    children: [
-                      ListTile(
-                        leading: const Icon(Icons.history),
-                        title: const Text('History'),
-                        onTap: () async {
-                          Navigator.pop(context); // close the drawer, first
-                          await Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (context) => const HistoryRoute(),
-                            ),
-                          );
-                        },
-                      ),
-                      ListTile(
-                        leading: const Icon(Icons.settings),
-                        title: const Text('Settings'),
-                        onTap: () async {
-                          Navigator.pop(context); // close the drawer, first
-                          await Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (context) => const SettingsRoute(),
-                            ),
-                          );
-                          await saveSettings(prefs);
-                        },
-                      ),
-                      AboutListTile(
-                        icon: const Icon(Icons.info),
-                        applicationIcon: Image.asset(
-                          'assets/soroban-rounded-256x256.webp',
-                          width: aboutImageSize,
-                          height: aboutImageSize,
-                        ),
-                        applicationName: 'Flash Anzan',
-                        applicationVersion:
-                            '${AppConfig.appVersion} (${AppConfig.commit}) [${AppConfig.platform}]',
-                        applicationLegalese:
-                            "Copyright © 2025\nsolsTiCe d'Hiver <solstice.dhiver@sorobanexam.org>\nGPL-3.0-or-later",
-                        aboutBoxChildren: aboutBoxChildren,
-                      ),
-                    ],
-                  ),
+                    );
+                    await saveSettings(prefs);
+                  },
+                  icon: const Icon(Icons.settings),
                 ),
               ],
             ),
-          ),
-          body: Stack(
-            alignment: AlignmentDirectional.center,
-            children: [
-              // using Visibility() seems to conflict with the Visibility() inside myDisplay()
-              if (AppConfig.useTTS &&
-                  AppConfig.languages.isNotEmpty &&
-                  _hasPlayerBeenInitialized)
+            drawer: Drawer(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  DrawerHeader(
+                    decoration: const BoxDecoration(color: lightBrown),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Image.asset(
+                                'assets/soroban-rounded-256x256.webp',
+                                fit: BoxFit.contain,
+                                height: 96,
+                                width: 96,
+                              ),
+                            ),
+                            const SizedBox(width: 15),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Flash Anzan',
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: Theme.of(
+                                      context,
+                                    ).textTheme.headlineMedium!.fontSize,
+                                  ),
+                                ),
+                                Text(
+                                  AppConfig.appVersion,
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: Theme.of(
+                                      context,
+                                    ).textTheme.labelLarge!.fontSize,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 15),
+                        Expanded(
+                          flex: 1,
+                          child: InkWell(
+                            onTap: () async {
+                              await launchUrl(
+                                Uri.parse('https://www.sorobanexam.org'),
+                              );
+                            },
+                            child: const Text(
+                              'sorobanexam.org',
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: ListView(
+                      children: [
+                        ListTile(
+                          leading: const Icon(Icons.history),
+                          title: const Text('History'),
+                          onTap: () async {
+                            Navigator.pop(context); // close the drawer, first
+                            await Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (context) => const HistoryRoute(),
+                              ),
+                            );
+                          },
+                        ),
+                        ListTile(
+                          leading: const Icon(Icons.settings),
+                          title: const Text('Settings'),
+                          onTap: () async {
+                            Navigator.pop(context); // close the drawer, first
+                            await Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (context) => const SettingsRoute(),
+                              ),
+                            );
+                            await saveSettings(prefs);
+                          },
+                        ),
+                        AboutListTile(
+                          icon: const Icon(Icons.info),
+                          applicationIcon: Image.asset(
+                            'assets/soroban-rounded-256x256.webp',
+                            width: aboutImageSize,
+                            height: aboutImageSize,
+                          ),
+                          applicationName: 'Flash Anzan',
+                          applicationVersion:
+                              '${AppConfig.appVersion} (${AppConfig.commit}) [${AppConfig.platform}]',
+                          applicationLegalese:
+                              "Copyright © 2025\nsolsTiCe d'Hiver <solstice.dhiver@sorobanexam.org>\nGPL-3.0-or-later",
+                          aboutBoxChildren: aboutBoxChildren,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            body: Stack(
+              alignment: AlignmentDirectional.center,
+              children: [
+                // using Visibility() seems to conflict with the Visibility() inside myDisplay()
+                if (AppConfig.useTTS &&
+                    AppConfig.languages.isNotEmpty &&
+                    _hasPlayerBeenInitialized)
+                  Positioned(
+                    top: 0.0,
+                    left: 0.0,
+                    child: SizedBox(
+                      height: 3.0,
+                      width: MediaQuery.sizeOf(context).width,
+                      child: isDownloadingSounds
+                          ? LinearProgressIndicator(
+                              backgroundColor: Theme.of(
+                                context,
+                              ).secondaryHeaderColor,
+                            )
+                          : Container(
+                              color: Theme.of(context).secondaryHeaderColor,
+                            ),
+                    ),
+                  ),
                 Positioned(
                   top: 0.0,
+                  bottom: 32.0,
                   left: 0.0,
-                  child: SizedBox(
-                    height: 3.0,
+                  child: Container(
                     width: MediaQuery.sizeOf(context).width,
-                    child: isDownloadingSounds
-                        ? LinearProgressIndicator(
-                            backgroundColor: Theme.of(
-                              context,
-                            ).secondaryHeaderColor,
-                          )
-                        : Container(
-                            color: Theme.of(context).secondaryHeaderColor,
-                          ),
+                    margin: const EdgeInsets.all(16.0),
+                    child: Visibility(visible: showAnswer, child: answerText),
                   ),
                 ),
-              Positioned(
-                top: 0.0,
-                bottom: 32.0,
-                left: 0.0,
-                child: Container(
-                  width: MediaQuery.sizeOf(context).width,
-                  margin: const EdgeInsets.all(16.0),
-                  child: Visibility(visible: showAnswer, child: answerText),
-                ),
-              ),
-              const Positioned.fill(child: MyDisplay()),
-            ],
-          ),
-          bottomNavigationBar: BottomAppBar(
-            color: lightBrown,
-            child: Row(
-              spacing: 10.0,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconButton(
-                  iconSize: 32.0,
-                  icon: Icon(
-                    Icons.replay,
-                    color:
-                        (isReplayable &&
+                const Positioned.fill(child: MyDisplay()),
+              ],
+            ),
+            bottomNavigationBar: BottomAppBar(
+              color: lightBrown,
+              child: Row(
+                spacing: 10.0,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    iconSize: 32.0,
+                    icon: Icon(
+                      Icons.replay,
+                      color:
+                          (isReplayable &&
+                              ((!showAnswer &&
+                                      !isPlaying &&
+                                      !AppConfig.useContinuousMode) ||
+                                  AppConfig.useContinuousMode))
+                          ? Colors.white
+                          : Colors.black,
+                    ),
+                    style: IconButton.styleFrom(
+                      backgroundColor: green,
+                      disabledBackgroundColor: lightBrown,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                    ),
+                    onPressed:
+                        isReplayable &&
                             ((!showAnswer &&
                                     !isPlaying &&
                                     !AppConfig.useContinuousMode) ||
-                                AppConfig.useContinuousMode))
-                        ? Colors.white
-                        : Colors.black,
+                                AppConfig.useContinuousMode)
+                        ? _launchReplay
+                        : null,
                   ),
-                  style: IconButton.styleFrom(
-                    backgroundColor: green,
-                    disabledBackgroundColor: lightBrown,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
+                  SizedBox(
+                    width: 150,
+                    child: TextField(
+                      focusNode: answerFocusNode,
+                      cursorColor: Colors.black,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyLarge!.copyWith(color: Colors.black),
+                      keyboardType: TextInputType.number,
+                      maxLines: 1,
+                      controller: textEditingController,
+                      enabled:
+                          !showAnswer &&
+                          !isPlaying &&
+                          _indx == AppConfig.numRowInt,
+                      onSubmitted: (value) => _checkAnswer(context),
+                      decoration: const InputDecoration(
+                        isDense: true,
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
+                        labelText: 'Your answer',
+                        labelStyle: TextStyle(color: Colors.black),
+                        hintStyle: TextStyle(color: Colors.black),
+                      ),
                     ),
                   ),
-                  onPressed:
-                      isReplayable &&
-                          ((!showAnswer &&
-                                  !isPlaying &&
-                                  !AppConfig.useContinuousMode) ||
-                              AppConfig.useContinuousMode)
-                      ? () {
-                          setState(() {
-                            isPlaying = true;
-                          });
-                          Provider.of<NumberModel>(
-                            context,
-                            listen: false,
-                          ).setVisible(false);
-                          t3?.cancel();
-                          t4?.cancel();
-                          t5?.cancel();
-                          _replay();
-                        }
-                      : null,
-                ),
-                SizedBox(
-                  width: 150,
-                  child: TextField(
-                    focusNode: answerFocusNode,
-                    cursorColor: Colors.black,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyLarge!.copyWith(color: Colors.black),
-                    keyboardType: TextInputType.number,
-                    maxLines: 1,
-                    controller: textEditingController,
-                    enabled:
-                        !showAnswer &&
-                        !isPlaying &&
-                        _indx == AppConfig.numRowInt,
-                    onSubmitted: (value) => _checkAnswer(context),
-                    decoration: const InputDecoration(
-                      isDense: true,
-                      border: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.black),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.black),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.black),
-                      ),
-                      labelText: 'Your answer',
-                      labelStyle: TextStyle(color: Colors.black),
-                      hintStyle: TextStyle(color: Colors.black),
+                  IconButton(
+                    iconSize: 32.0,
+                    icon: Icon(
+                      Icons.input,
+                      color:
+                          !(showAnswer ||
+                              isPlaying ||
+                              _indx != AppConfig.numRowInt)
+                          ? Colors.white
+                          : Colors.black,
                     ),
-                  ),
-                ),
-                IconButton(
-                  iconSize: 32.0,
-                  icon: Icon(
-                    Icons.input,
-                    color:
-                        !(showAnswer ||
+                    style: IconButton.styleFrom(
+                      backgroundColor: green,
+                      disabledBackgroundColor: lightBrown,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                    ),
+                    onPressed:
+                        (showAnswer ||
                             isPlaying ||
                             _indx != AppConfig.numRowInt)
-                        ? Colors.white
-                        : Colors.black,
+                        ? null
+                        : () {
+                            if (isPlaying) return;
+                            _checkAnswer(context);
+                          },
                   ),
-                  style: IconButton.styleFrom(
-                    backgroundColor: green,
-                    disabledBackgroundColor: lightBrown,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                  ),
-                  onPressed:
-                      (showAnswer || isPlaying || _indx != AppConfig.numRowInt)
-                      ? null
-                      : () {
-                          if (isPlaying) return;
-                          _checkAnswer(context);
-                        },
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerFloat,
-          floatingActionButton: FloatingActionButton(
-            focusNode: playFocusNode,
-            backgroundColor: green,
-            foregroundColor: Colors.white,
-            onPressed: isPlayButtonDisabled
-                ? null
-                : () => _togglePlayPause(context),
-            child: Icon(isPlaying ? Icons.stop : Icons.play_arrow),
-          ),
-        );
-      },
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.centerFloat,
+            floatingActionButton: FloatingActionButton(
+              focusNode: playFocusNode,
+              backgroundColor: green,
+              foregroundColor: Colors.white,
+              onPressed: isPlayButtonDisabled
+                  ? null
+                  : () => _togglePlayPause(context),
+              child: Icon(isPlaying ? Icons.stop : Icons.play_arrow),
+            ),
+          );
+        },
+      ),
     );
+  }
+}
+
+class RetryIntent extends Intent {
+  const RetryIntent();
+}
+
+class RetryAction extends Action<RetryIntent> {
+  RetryAction(this.callback);
+
+  Function callback;
+  // we use a callback because we need to access private field of the main widget
+  // that does not work with a CallbackAction?!...
+
+  @override
+  Object? invoke(covariant RetryIntent intent) {
+    callback();
+
+    return null;
   }
 }
