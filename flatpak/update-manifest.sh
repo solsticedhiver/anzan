@@ -16,7 +16,7 @@ uv run flatpak-flutter.py --template file://${local_repo}/ --id org.sorobanexam.
 # use the git source for final manifest
 sed -i "/url:/s|file://${local_repo}.git|${dist_repo}|" flatpak-flutter.yml
 # just use our latest version of flutter
-flutter_version=`cat ~/Applications/flutter/.dart_tool/version`
+flutter_version=`flutter --version|grep ^Flutter|awk '{print $2}'`
 sed -i "/tag:/s|: .*$|: ${flutter_version}|" flatpak-flutter.yml
 echo ":: flatpak-flutter #2: generate final org.sorobanexam.yml"
 # add missing finish-args
