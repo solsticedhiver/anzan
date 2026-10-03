@@ -19,7 +19,8 @@ jobs:
     - uses: subosito/flutter-action@v2
       if: ${{ !env.ACT }}
       with:
-        channel : stable
+        channel: stable
+        flutter-version: 3.44.9
         cache: true
     - run: flutter pub get
     - run: flutter config --enable-windows-desktop
@@ -34,7 +35,7 @@ jobs:
       run: |
         $InnoSetup = Join-Path ${env:ProgramFiles(x86)} -ChildPath 'Inno Setup 6\iscc.exe'
         if (!(Test-Path $InnoSetup)) {
-            Invoke-WebRequest -Uri "https://jrsoftware.org/download.php/is.exe" -OutFile "D:\\is.exe"
+            Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe" -OutFile "D:\\is.exe"
             Start-Process -FilePath "D:\\is.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
         }
     - name: Create setup.exe with Inno Setup

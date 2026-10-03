@@ -22,7 +22,8 @@ jobs:
       shell: bash
     - uses: subosito/flutter-action@v2
       with:
-        channel : 'stable'
+        channel : stable
+        flutter-version: 3.44.9
         cache: true
     - name: fix git repo in flutter install
       if: ${{ env.ACT }}
