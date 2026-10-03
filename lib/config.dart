@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 typedef Run = ({List<int> op, bool? success});
 
 class AppConfig {
-  static const String appVersion = '0.6.2';
+  static const String appVersion = '0.6.3';
   static String host = 'https://www.sorobanexam.org';
   static String userAgent = 'Anzan/$appVersion (platform)';
   static String platform = '';
@@ -115,7 +115,9 @@ Future<void> saveSettings(SharedPreferencesAsync prefs) async {
   }
   await prefs.setString('themeMode', themeMode);
   await prefs.setInt(
-      'updateNotificationCount', AppConfig.updateNotificationCount);
+    'updateNotificationCount',
+    AppConfig.updateNotificationCount,
+  );
 }
 
 const green = Color(0xFF168362);
