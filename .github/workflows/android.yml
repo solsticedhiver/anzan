@@ -50,7 +50,6 @@ jobs:
     - uses: subosito/flutter-action@v2
       with:
         channel : stable
-        flutter-version: 3.44.9
         cache: true
     - name: fix git repo in flutter install and paths [act]
       if: ${{ env.ACT }}

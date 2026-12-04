@@ -10,8 +10,9 @@ id: org.sorobanexam.anzan
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
+# see https://github.com/orgs/flathub/repositories?q=org.freedesktop.Sdk.Extension.
 sdk-extensions:
-  - org.freedesktop.Sdk.Extension.llvm22
+  - org.freedesktop.Sdk.Extension.llvm23
 command: anzan
 finish-args:
   - --share=ipc
@@ -31,8 +32,8 @@ modules:
         aarch64:
           env:
             BUNDLE_PATH: build/linux/arm64/release/bundle
-      append-path: /usr/lib/sdk/llvm22/bin:/var/lib/flutter/bin
-      prepend-ld-library-path: /usr/lib/sdk/llvm22/lib
+      append-path: /usr/lib/sdk/llvm23/bin:/var/lib/flutter/bin
+      prepend-ld-library-path: /usr/lib/sdk/llvm23/lib
       env:
         PUB_CACHE: /run/build/anzan/.pub-cache
     build-commands:
@@ -50,7 +51,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/solsticedhiver/anzan.git
-        commit: a5d77916ce639c4c5d06e2eda9046a92c9b57c1d
+        commit: 5cff289e1d225068e67af3545927f58bf39a24ed
       - generated/sources/pubspec.json
     modules:
-      - generated/modules/flutter-sdk-3.44.9.json
+      - generated/modules/flutter-sdk-3.50.1.json

@@ -20,7 +20,6 @@ jobs:
       if: ${{ !env.ACT }}
       with:
         channel: stable
-        flutter-version: 3.44.9
         cache: true
     - run: flutter pub get
     - run: flutter config --enable-windows-desktop
@@ -33,13 +32,13 @@ jobs:
         Copy-Item "${env:SystemRoot}\System32\vcruntime140_1.dll" -Destination build\windows\x64\runner\Release
     - name: Install Inno Setup if missing
       run: |
-        $InnoSetup = Join-Path ${env:ProgramFiles(x86)} -ChildPath 'Inno Setup 6\iscc.exe'
+        $InnoSetup = Join-Path ${env:ProgramFiles} -ChildPath 'Inno Setup 7\ISCC.exe'
         if (!(Test-Path $InnoSetup)) {
-            Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe" -OutFile "D:\\is.exe"
-            Start-Process -FilePath "D:\\is.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
+            Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe" -OutFile "{env:TMP}\is.exe"
+            Start-Process -FilePath "{env:TMP}\is.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
         }
     - name: Create setup.exe with Inno Setup
-      run: iex "& '${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe' .\windows\inno\anzan.iss"
+      run: Invoke-Expression -Command "& '${env:ProgramFiles}\Inno Setup 7\ISCC.exe' .\windows\inno\anzan.iss"
     - name: Rename setup.exe
       run: Rename-Item .\windows\inno\Output\mysetup.exe anzan-windows-setup.exe
     - name: Create a release on GitHub
