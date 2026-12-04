@@ -19,7 +19,7 @@ rm -f anzan-*.flatpak
 if ! flatpak list |grep -q org.freedesktop.Sdk.Extension.llvm23 ;then
 	flatpak install --user org.freedesktop.Sdk.Extension.llvm23
 fi
-# build flatpak single-file bundle
+flatpak build-init repo.d org.sorobanexam.anzan org.freedesktop.Sdk org.freedesktop.Platform
 echo ":: making flatpak single-file bundle: anzan-${sha}-x86_64.flatpak"
 flatpak build-bundle repo.d anzan-${sha}-x86_64.flatpak org.sorobanexam.anzan
 
