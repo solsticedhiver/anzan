@@ -1002,7 +1002,7 @@ class _MyHomePageState extends State<MyHomePage> {
                           applicationVersion:
                               '${AppConfig.appVersion} (${AppConfig.commit}) [${AppConfig.platform}]',
                           applicationLegalese:
-                              "Copyright © 2025\nsolsTiCe d'Hiver <solstice.dhiver@sorobanexam.org>\nGPL-3.0-or-later",
+                              "Copyright © 2025-2026\nsolsTiCe d'Hiver <solstice.dhiver@sorobanexam.org>\nGPL-3.0-or-later",
                           aboutBoxChildren: aboutBoxChildren,
                         ),
                       ],
