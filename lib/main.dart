@@ -602,6 +602,9 @@ class _MyHomePageState extends State<MyHomePage> {
       for (var r in results) {
         if (kIsWeb) {
           try {
+            if (r.statusCode != 200) {
+              throw Exception("Status code is not 200");
+            }
             sounds.add(r.bodyBytes);
             myCache[keys[count]] = r.bodyBytes;
           } on NoSuchMethodError {
