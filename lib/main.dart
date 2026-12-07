@@ -15,7 +15,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:mp3_info/mp3_info.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
@@ -576,22 +575,12 @@ class _MyHomePageState extends State<MyHomePage> {
       }
 
       Future future;
-      if (kIsWeb) {
-        // use the regular http client
-        if (myCache.containsKey(key)) {
-          future = Future.value(myCache[key]);
-        } else {
-          future = httpClient
-              .get(Uri.parse(uri), headers: headers)
-              .timeout(const Duration(seconds: 20));
-        }
+      // use the regular http client
+      if (myCache.containsKey(key)) {
+        future = Future.value(myCache[key]);
       } else {
-        /* DefaultCacheManager() does not work on web:
-          - does not use the browser's cache and does not cache
-          - does not send the headers, hence the correct cookie
-          */
-        future = DefaultCacheManager()
-            .getSingleFile(uri, headers: headers)
+        future = httpClient
+            .get(Uri.parse(uri), headers: headers)
             .timeout(const Duration(seconds: 20));
       }
       futures.add(future);
@@ -600,18 +589,14 @@ class _MyHomePageState extends State<MyHomePage> {
       var results = await Future.wait(futures, eagerError: true);
       int count = 0;
       for (var r in results) {
-        if (kIsWeb) {
-          try {
-            if (r.statusCode != 200) {
-              throw Exception("Status code is not 200");
-            }
-            sounds.add(r.bodyBytes);
-            myCache[keys[count]] = r.bodyBytes;
-          } on NoSuchMethodError {
-            sounds.add(r);
+        try {
+          if (r.statusCode != 200) {
+            throw Exception("Status code is not 200");
           }
-        } else {
-          sounds.add(r.readAsBytesSync());
+          sounds.add(r.bodyBytes);
+          myCache[keys[count]] = r.bodyBytes;
+        } on NoSuchMethodError {
+          sounds.add(r);
         }
         count++;
       }

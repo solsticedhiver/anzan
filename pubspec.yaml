@@ -43,7 +43,6 @@ dependencies:
   provider: ^6.1.5
   intl: ^0.20.2
   shared_preferences: ^2.5.4
-  flutter_cache_manager: ^3.4.1
   uuid: ^4.5.3
   flutter_html: ^3.0.0
   mp3_info: ^0.2.3
