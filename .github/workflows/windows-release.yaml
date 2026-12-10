@@ -16,6 +16,8 @@ jobs:
         Select-String -Path .\pubspec.yaml -Pattern "^version: (\d+.\d+.\d+)\+\d+"|%{"version=$($_.matches.groups[1].value)"} | Out-File -FilePath $env:GITHUB_OUTPUT -Append
     - name: set HEAD git short sha in config.dart
       run: (Get-content -Raw .\lib\config.dart) -replace 'HEAD', $(${env:GITHUB_SHA}.Substring(0,7)) | Set-Content -NoNewLine -Encoding UTF8 .\lib\config.dart
+    - name: Install missing unzip for subusito/flutter-action https://github.com/subosito/flutter-action/issues/408
+      run: choco install unzip
     - uses: subosito/flutter-action@v2
       if: ${{ !env.ACT }}
       with:
