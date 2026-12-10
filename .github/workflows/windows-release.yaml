@@ -35,9 +35,10 @@ jobs:
     - name: Install Inno Setup if missing
       run: |
         $InnoSetup = Join-Path ${env:ProgramFiles} -ChildPath 'Inno Setup 7\ISCC.exe'
+        if ($null -eq ${env:TMP}) { ${env:TMP} = ${env:RUNNER_TEMP} }
         if (!(Test-Path $InnoSetup)) {
-            Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe" -OutFile "{env:TMP}\is.exe"
-            Start-Process -FilePath "{env:TMP}\is.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
+            Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe" -OutFile "${env:TMP}\is.exe"
+            Start-Process -FilePath "${env:TMP}\is.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
         }
     - name: Create setup.exe with Inno Setup
       run: Invoke-Expression -Command "& '${env:ProgramFiles}\Inno Setup 7\ISCC.exe' .\windows\inno\anzan.iss"
