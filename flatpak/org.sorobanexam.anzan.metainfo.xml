@@ -45,6 +45,15 @@
   </categories>
 
   <releases>
+    <release version="0.6.4" date="2026-12-10">
+      <description>
+        <p>Release description</p>
+        <ul>
+          <li>Show error message if TTS audio fails to download</li>
+          <li>Rebuild with latest flutter 3.50.2</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.6.3" date="2026-10-03">
       <description>
         <p>Release description</p>
