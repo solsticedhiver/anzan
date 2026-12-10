@@ -324,20 +324,6 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/flutter_cache_manager-3.5.0.tar.gz",
-        "sha256": "a42024cf8bbb7e1f4d2875301660f62543601a4c3b20119ea9a683e4d191d0f4",
-        "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/flutter_cache_manager-3.5.0"
-    },
-    {
-        "type": "inline",
-        "contents": "a42024cf8bbb7e1f4d2875301660f62543601a4c3b20119ea9a683e4d191d0f4",
-        "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "flutter_cache_manager-3.5.0.sha256"
-    },
-    {
-        "type": "archive",
-        "archive-type": "tar-gzip",
         "url": "https://pub.dev/api/archives/flutter_html-3.0.0.tar.gz",
         "sha256": "38a2fd702ffdf3243fb7441ab58aa1bc7e6922d95a50db76534de8260638558d",
         "strip-components": 0,
@@ -828,16 +814,16 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/petitparser-7.2.0.tar.gz",
-        "sha256": "ce394bdb96208c2afb9b94b0987fccea1a0653fe43193cd70d15fc2f63b1f830",
+        "url": "https://pub.dev/api/archives/petitparser-7.3.0.tar.gz",
+        "sha256": "e26319313eacfffd9bd6050936e8f737348774320a1413df686c5568abfa14f8",
         "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/petitparser-7.2.0"
+        "dest": ".pub-cache/hosted/pub.dev/petitparser-7.3.0"
     },
     {
         "type": "inline",
-        "contents": "ce394bdb96208c2afb9b94b0987fccea1a0653fe43193cd70d15fc2f63b1f830",
+        "contents": "e26319313eacfffd9bd6050936e8f737348774320a1413df686c5568abfa14f8",
         "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "petitparser-7.2.0.sha256"
+        "dest-filename": "petitparser-7.3.0.sha256"
     },
     {
         "type": "archive",
@@ -908,20 +894,6 @@
         "contents": "1cb8564af8d43b464294411db9217f5ec04891c6f22ee2c32d73ae05e88a6bd2",
         "dest": ".pub-cache/hosted-hashes/pub.dev",
         "dest-filename": "record_use-1.1.1.sha256"
-    },
-    {
-        "type": "archive",
-        "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/rxdart-0.28.0.tar.gz",
-        "sha256": "5c3004a4a8dbb94bd4bf5412a4def4acdaa12e12f269737a5751369e12d1a962",
-        "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/rxdart-0.28.0"
-    },
-    {
-        "type": "inline",
-        "contents": "5c3004a4a8dbb94bd4bf5412a4def4acdaa12e12f269737a5751369e12d1a962",
-        "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "rxdart-0.28.0.sha256"
     },
     {
         "type": "archive",
@@ -1034,76 +1006,6 @@
         "contents": "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab",
         "dest": ".pub-cache/hosted-hashes/pub.dev",
         "dest-filename": "source_span-1.10.2.sha256"
-    },
-    {
-        "type": "archive",
-        "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/sqflite-2.4.6.tar.gz",
-        "sha256": "ed2ff27268e051bde8f0848d6ab86e0f6c01566484d3d358a46ff5e842b36216",
-        "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/sqflite-2.4.6"
-    },
-    {
-        "type": "inline",
-        "contents": "ed2ff27268e051bde8f0848d6ab86e0f6c01566484d3d358a46ff5e842b36216",
-        "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "sqflite-2.4.6.sha256"
-    },
-    {
-        "type": "archive",
-        "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/sqflite_android-2.4.6.tar.gz",
-        "sha256": "e75917dbfe721e6938fc4ff18d3e61549f17cf88a4eba189e2b270290d0c9be3",
-        "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/sqflite_android-2.4.6"
-    },
-    {
-        "type": "inline",
-        "contents": "e75917dbfe721e6938fc4ff18d3e61549f17cf88a4eba189e2b270290d0c9be3",
-        "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "sqflite_android-2.4.6.sha256"
-    },
-    {
-        "type": "archive",
-        "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/sqflite_common-2.5.17.tar.gz",
-        "sha256": "35a65713b6695fbc5f3596921c8af1dfe767942c96b6c5c80a739b16a10d47eb",
-        "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/sqflite_common-2.5.17"
-    },
-    {
-        "type": "inline",
-        "contents": "35a65713b6695fbc5f3596921c8af1dfe767942c96b6c5c80a739b16a10d47eb",
-        "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "sqflite_common-2.5.17.sha256"
-    },
-    {
-        "type": "archive",
-        "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/sqflite_darwin-2.4.6.tar.gz",
-        "sha256": "6ef57df819b502e306d0b58ba6cb614952d294b825c003feba3c47764c20a825",
-        "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/sqflite_darwin-2.4.6"
-    },
-    {
-        "type": "inline",
-        "contents": "6ef57df819b502e306d0b58ba6cb614952d294b825c003feba3c47764c20a825",
-        "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "sqflite_darwin-2.4.6.sha256"
-    },
-    {
-        "type": "archive",
-        "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/sqflite_platform_interface-2.4.4.tar.gz",
-        "sha256": "7bfeb7f9e09761147e8e3a4ff3f1d8979fe46a736f03f3805f572599ade69308",
-        "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/sqflite_platform_interface-2.4.4"
-    },
-    {
-        "type": "inline",
-        "contents": "7bfeb7f9e09761147e8e3a4ff3f1d8979fe46a736f03f3805f572599ade69308",
-        "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "sqflite_platform_interface-2.4.4.sha256"
     },
     {
         "type": "archive",
@@ -1304,16 +1206,16 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/url_launcher_windows-3.1.6.tar.gz",
-        "sha256": "6c5ad3f22cd4c38e089b81963b3cd7bb83b111b2df5dce008bb066162f42e429",
+        "url": "https://pub.dev/api/archives/url_launcher_windows-3.1.7.tar.gz",
+        "sha256": "6c8c27735f7fe778dce3d6e534d3b480ca58ad82432514c9d8c43bf94290e665",
         "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/url_launcher_windows-3.1.6"
+        "dest": ".pub-cache/hosted/pub.dev/url_launcher_windows-3.1.7"
     },
     {
         "type": "inline",
-        "contents": "6c5ad3f22cd4c38e089b81963b3cd7bb83b111b2df5dce008bb066162f42e429",
+        "contents": "6c8c27735f7fe778dce3d6e534d3b480ca58ad82432514c9d8c43bf94290e665",
         "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "url_launcher_windows-3.1.6.sha256"
+        "dest-filename": "url_launcher_windows-3.1.7.sha256"
     },
     {
         "type": "archive",
@@ -1430,16 +1332,16 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/xml-7.1.0.tar.gz",
-        "sha256": "0fe8cc98946def31cbcbc8734aa4067031e6f65ea3a78a508060bfed2200bfeb",
+        "url": "https://pub.dev/api/archives/xml-7.2.0.tar.gz",
+        "sha256": "e50aca797a31e0cc84de6fad87088c28adc6ea9f0cc41528c4218024e2253f59",
         "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/xml-7.1.0"
+        "dest": ".pub-cache/hosted/pub.dev/xml-7.2.0"
     },
     {
         "type": "inline",
-        "contents": "0fe8cc98946def31cbcbc8734aa4067031e6f65ea3a78a508060bfed2200bfeb",
+        "contents": "e50aca797a31e0cc84de6fad87088c28adc6ea9f0cc41528c4218024e2253f59",
         "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "xml-7.1.0.sha256"
+        "dest-filename": "xml-7.2.0.sha256"
     },
     {
         "type": "archive",
